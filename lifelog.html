@@ -634,43 +634,43 @@
             document.getElementById('confirm-delete-btn').onclick = performDelete;
         };
     </script>
-    <script type="module">
-  import { initializeApp } from "https://www.gstatic.com/firebasejs/12.9.0/firebase-app.js";
-  import { getAnalytics } from "https://www.gstatic.com/firebasejs/12.9.0/firebase-analytics.js";
-  import { getAuth, signInWithPopup, GoogleAuthProvider } from "https://www.gstatic.com/firebasejs/12.9.0/firebase-auth.js";
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/12.9.0/firebase-app.js";
+import { getAuth, GoogleAuthProvider, signInWithPopup } from "https://www.gstatic.com/firebasejs/12.9.0/firebase-auth.js";
 
-  const firebaseConfig = {
-    apiKey: "AIzaSyAnnK6JnMFzss9UUZlwt8kOc3iSKUI-xT0",
-    authDomain: "lifelog-21109.firebaseapp.com",
-    projectId: "lifelog-21109",
-    storageBucket: "lifelog-21109.firebasestorage.app",
-    messagingSenderId: "535801348109",
-    appId: "1:535801348109:web:b4a80de1ff811c57511544",
-    measurementId: "G-8GNDHRR9HL"
-  };
+const firebaseConfig = {
+  apiKey: "AIzaSyAnnK6JnMFzss9UUZlwt8kOc3iSKUI-xT0",
+  authDomain: "lifelog-21109.firebaseapp.com",
+  projectId: "lifelog-21109",
+  storageBucket: "lifelog-21109.firebasestorage.app",
+  messagingSenderId: "535801348109",
+  appId: "1:535801348109:web:b4a80de1ff811c57511544",
+  measurementId: "G-8GNDHRR9HL"
+};
 
-  const app = initializeApp(firebaseConfig);
-  const analytics = getAnalytics(app);
+// 初期化
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const provider = new GoogleAuthProvider();
 
-  // 🔐 Auth追加
-  const auth = getAuth(app);
-  const provider = new GoogleAuthProvider();
-
-  window.login = function () {
-    signInWithPopup(auth, provider)
-      .then((result) => {
-        alert("ログイン成功！");
-        console.log(result.user);
-      })
-      .catch((error) => {
-        console.error(error);
-        alert("ログインエラー");
-      });
-  };
+// ログイン関数
+window.login = function () {
+  signInWithPopup(auth, provider)
+    .then((result) => {
+      const user = result.user;
+      alert("ログイン成功：" + user.displayName);
+    })
+    .catch((error) => {
+      alert("ログインエラー：" + error.message);
+      console.error(error);
+    });
+};
 </script>
+
 
 </body>
 
 </html>
+
 
 
