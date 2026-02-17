@@ -162,6 +162,7 @@
                 <div class="flex gap-1.5 items-center">
                     <button id="btn-today" onclick="goToToday()" class="header-action-btn">今日</button>
                     <button id="btn-calendar" onclick="setMode('calendar')" class="header-action-btn">月間</button>
+                    <button onclick="login()" class="header-action-btn">ログイン</button>
                     <button onclick="openSettings()" class="header-action-btn">設定</button>
                 </div>
             </div>
@@ -235,7 +236,6 @@
                     <button onclick="exportToFile()" class="w-full py-3.5 bg-slate-50 rounded-2xl text-sm font-bold">📥 バックアップを作成</button>
                     <button onclick="document.getElementById('import-file').click()" class="w-full py-3.5 bg-slate-50 rounded-2xl text-sm font-bold">📤 データを復元</button>
                     <input type="file" id="import-file" class="hidden" accept=".json" onchange="importFromFile(event)">
-                    <button onclick="login()" class="header-action-btn">ログイン</button>
                 </div>
                 <div class="mini-label mb-3">テーマカラー</div>
                 <div class="grid grid-cols-3 gap-3" id="theme-selector"></div>
@@ -672,4 +672,5 @@
 </body>
 
 </html>
+
 
